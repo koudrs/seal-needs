@@ -1,0 +1,49 @@
+# PRS Delivery & 28Tracking - Robots.txt
+# https://prsdelivery.com / https://28tracking.com
+
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://prsdelivery.com/sitemap.xml
+Sitemap: https://28tracking.com/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1
+
+# Disallow admin/internal paths
+Disallow: /api/
+Disallow: /admin/
+Disallow: /_/
+
+# Allow search engine bots full access
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# AI/LLM crawlers - Allow for Agentic Search readiness
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Anthropic-AI
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Cohere-AI
+Allow: /

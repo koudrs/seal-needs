@@ -1,0 +1,30 @@
+{
+  "name": "PRS Delivery - Rastreo de Paquetes",
+  "short_name": "PRS Delivery",
+  "description": "Rastrea tus paquetes de Temu, AliExpress, Shein y compras online. Casillero Miami y China con entrega en Panamá.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait-primary",
+  "categories": ["business", "shopping", "utilities"],
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,13 +1,66 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>react-app</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- Preconnects for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="preconnect" href="https://www.google-analytics.com" />
+
+    <!-- DNS Prefetch -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+
+    <!-- Default meta (overridden by React) -->
+    <title>Rastreo de Paquetes | PRS Delivery & 28Tracking</title>
+    <meta name="description" content="Rastrea tus paquetes de Temu, AliExpress, Shein y compras por internet en tiempo real. Servicio de casillero y envíos desde USA, China y Miami a Panamá." />
+    <meta name="keywords" content="rastreo paquetes, tracking panama, casillero panama, envios china panama, temu tracking, aliexpress panama, shein panama, po box panama, courrier panama" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="msapplication-TileColor" content="#000000" />
+
+    <!-- Open Graph defaults -->
+    <meta property="og:site_name" content="PRS Delivery" />
+    <meta property="og:locale" content="es_PA" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Twitter defaults -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Mobile optimization -->
+    <meta name="format-detection" content="telephone=yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PRS Delivery" />
+
+    <!-- Security -->
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- Geo targeting for Panama -->
+    <meta name="geo.region" content="PA" />
+    <meta name="geo.placename" content="Panama City" />
+    <meta name="ICBM" content="9.0820, -79.5197" />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Noscript fallback -->
+    <noscript>
+      <div style="padding: 20px; text-align: center; font-family: system-ui, sans-serif;">
+        <h1>PRS Delivery - Rastreo de Paquetes</h1>
+        <p>Para usar esta aplicación necesitas habilitar JavaScript en tu navegador.</p>
+        <p>Contáctanos: <a href="tel:+50766594983">+507 6659-4983</a></p>
+      </div>
+    </noscript>
   </body>
 </html>

@@ -1,12 +1,9 @@
-;
-
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Package, Truck, MapPin, CheckCircle, Clock, Box, ArrowRight, X } from "lucide-react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 
-// Demo tracking data
 const DEMO_TRACKING = {
   trackingNumber: "PRSPTY987654321",
   status: "in_transit",
@@ -113,7 +110,6 @@ export function TrackingHero() {
     <div className="container mx-auto px-4 sm:px-6 relative">
       <AnimatePresence mode="wait">
         {!showResult ? (
-          /* ===== SEARCH VIEW - Centered ===== */
           <motion.div
             key="search"
             variants={containerVariants}
@@ -126,18 +122,19 @@ export function TrackingHero() {
               {/* Badge */}
               <motion.div
                 variants={itemVariants}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/50 border border-amber-700/50 mb-6 backdrop-blur-sm"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-950/50 border border-gold-600/50 mb-6 backdrop-blur-sm"
               >
-                <Clock className="h-3.5 w-3.5 text-amber-500" />
-                <span className="text-xs text-amber-400 font-medium">Seguimiento en tiempo real</span>
+                <Clock className="h-3.5 w-3.5 text-gold-500" />
+                <span className="text-xs text-gold-400 font-medium">Seguimiento en tiempo real</span>
               </motion.div>
 
               {/* Title */}
               <motion.h1
+                id="hero-title"
                 variants={itemVariants}
                 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight"
               >
-                <span className="text-transparent bg-clip-text bg-linear-to-r from-amber-400 to-amber-600">
+                <span className="text-transparent bg-clip-text bg-linear-to-r from-gold-400 via-gold-500 to-gold-600">
                   Rastrea
                 </span>{" "}
                 tu paquete
@@ -162,7 +159,7 @@ export function TrackingHero() {
                       value={trackingNumber}
                       onChange={(e) => setTrackingNumber(e.target.value)}
                       onKeyDown={handleKeyPress}
-                      className="pl-12 h-14 bg-neutral-900/80 backdrop-blur-sm border-neutral-700 text-white placeholder:text-neutral-500 focus:border-amber-500 focus:ring-amber-500/20 text-lg rounded-xl"
+                      className="pl-12 h-14 bg-neutral-900/80 backdrop-blur-sm border-neutral-700 text-white placeholder:text-neutral-500 focus:border-gold-500 focus:ring-gold-500/20 text-lg rounded-xl"
                     />
                   </div>
                   <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
@@ -170,7 +167,7 @@ export function TrackingHero() {
                       size="lg"
                       onClick={handleSearch}
                       disabled={isSearching}
-                      className="w-full sm:w-auto h-14 px-8 bg-linear-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-black font-semibold text-lg rounded-xl shadow-lg shadow-amber-500/20"
+                      className="w-full sm:w-auto h-14 px-8 bg-linear-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-black font-semibold text-lg rounded-xl shadow-lg shadow-gold-500/20"
                     >
                       {isSearching ? (
                         <div className="flex items-center gap-2">
@@ -202,7 +199,7 @@ export function TrackingHero() {
                       setShowResult(true);
                     }, 1000);
                   }}
-                  className="mt-4 text-sm text-neutral-500 hover:text-amber-500 transition-colors"
+                  className="mt-4 text-sm text-neutral-500 hover:text-gold-500 transition-colors"
                   whileHover={{ scale: 1.02 }}
                 >
                   ¿Sin número? <span className="underline">Ver demo</span>
@@ -211,7 +208,6 @@ export function TrackingHero() {
             </motion.div>
           </motion.div>
         ) : (
-          /* ===== RESULTS VIEW - Scrollable ===== */
           <motion.div
             key="result"
             initial={{ opacity: 0 }}
@@ -219,22 +215,21 @@ export function TrackingHero() {
             exit={{ opacity: 0 }}
             className="pt-20 pb-8 min-h-screen"
           >
-            {/* Sticky header with search and close */}
+            {/* Sticky header */}
             <div className="sticky top-16 z-30 bg-black/80 backdrop-blur-xl -mx-4 px-4 sm:-mx-6 sm:px-6 py-4 mb-6 border-b border-neutral-800/50">
               <div className="max-w-4xl mx-auto flex items-center gap-4">
                 <div className="flex-1 flex items-center gap-3">
-                  <div className="hidden sm:flex w-10 h-10 rounded-full bg-amber-500 items-center justify-center shrink-0">
+                  <div className="hidden sm:flex w-10 h-10 rounded-full bg-linear-to-br from-gold-400 to-gold-600 items-center justify-center shrink-0">
                     <Package className="h-5 w-5 text-black" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs text-neutral-500">Rastreando</p>
-                    <p className="text-sm sm:text-base font-bold text-amber-500 font-mono truncate">
+                    <p className="text-sm sm:text-base font-bold text-gold-500 font-mono truncate">
                       {DEMO_TRACKING.trackingNumber}
                     </p>
                   </div>
                 </div>
 
-                {/* New search input */}
                 <div className="flex-1 max-w-xs hidden md:block">
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
@@ -284,7 +279,7 @@ export function TrackingHero() {
                   </div>
                   <div className="sm:ml-auto">
                     <p className="text-neutral-500 text-xs mb-0.5">Entrega estimada</p>
-                    <p className="text-amber-500 font-bold">{DEMO_TRACKING.estimatedDelivery}</p>
+                    <p className="text-gold-500 font-bold">{DEMO_TRACKING.estimatedDelivery}</p>
                   </div>
                 </div>
               </motion.div>
@@ -297,14 +292,13 @@ export function TrackingHero() {
                 className="bg-neutral-900/60 backdrop-blur-sm border border-neutral-800 rounded-xl p-4 sm:p-5"
               >
                 <h3 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-amber-500" />
+                  <Clock className="h-4 w-4 text-gold-500" />
                   Historial de seguimiento
                   <span className="text-xs text-neutral-500 font-normal">
                     ({DEMO_TRACKING.steps.length} eventos)
                   </span>
                 </h3>
 
-                {/* Scrollable timeline */}
                 <div className="max-h-100 overflow-y-auto pr-2 -mr-2 custom-scrollbar">
                   <div className="space-y-0">
                     {DEMO_TRACKING.steps.map((step, index) => {
@@ -319,23 +313,21 @@ export function TrackingHero() {
                           transition={{ delay: 0.3 + index * 0.1 }}
                           className="relative flex gap-3 pb-4 last:pb-0"
                         >
-                          {/* Timeline line */}
                           {!isLast && (
                             <div
                               className={`absolute left-4.5 top-10 w-0.5 h-[calc(100%-24px)] ${
-                                step.status === "completed" ? "bg-amber-500" : "bg-neutral-700"
+                                step.status === "completed" ? "bg-gold-500" : "bg-neutral-700"
                               }`}
                             />
                           )}
 
-                          {/* Icon */}
                           <div className="relative z-10 shrink-0">
                             <div
                               className={`w-9 h-9 rounded-full flex items-center justify-center ${
                                 step.status === "completed"
-                                  ? "bg-amber-500"
+                                  ? "bg-linear-to-br from-gold-400 to-gold-600"
                                   : step.status === "current"
-                                  ? "bg-amber-950 border-2 border-amber-500"
+                                  ? "bg-gold-950 border-2 border-gold-500"
                                   : "bg-neutral-800 border border-neutral-700"
                               }`}
                             >
@@ -344,21 +336,20 @@ export function TrackingHero() {
                                   step.status === "completed"
                                     ? "text-black"
                                     : step.status === "current"
-                                    ? "text-amber-500"
+                                    ? "text-gold-500"
                                     : "text-neutral-500"
                                 }`}
                               />
                             </div>
                             {step.status === "current" && (
                               <motion.div
-                                className="absolute inset-0 rounded-full border-2 border-amber-500"
+                                className="absolute inset-0 rounded-full border-2 border-gold-500"
                                 animate={{ scale: [1, 1.4, 1], opacity: [0.5, 0, 0.5] }}
                                 transition={{ duration: 2, repeat: Infinity }}
                               />
                             )}
                           </div>
 
-                          {/* Content */}
                           <div className="flex-1 min-w-0 pt-1">
                             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5">
                               <div className="flex items-center gap-2 min-w-0">
@@ -370,7 +361,7 @@ export function TrackingHero() {
                                   {step.title}
                                 </h4>
                                 {step.status === "current" && (
-                                  <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] bg-amber-950/50 text-amber-500 border border-amber-800/50">
+                                  <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] bg-gold-950/50 text-gold-500 border border-gold-800/50">
                                     Actual
                                   </span>
                                 )}
@@ -408,7 +399,6 @@ export function TrackingHero() {
           </motion.div>
         )}
       </AnimatePresence>
-
     </div>
   );
 }
